@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
 import type { WeddingData } from '../../data/weddingData'
-import { countdownParts, zonedTimestamp } from '../../lib/format'
+import { countdownParts, coupleDisplay, longDate, zonedTimestamp } from '../../lib/format'
+import { FitText } from '../animations/FitText'
 import { Reveal } from '../animations/Reveal'
-import { Medallion, PearlBand } from '../decorations/Ornaments'
+import { Medallion } from '../decorations/Ornaments'
 
+/** The closing screen of the invitation. */
 export function Countdown({ data }: { data: WeddingData }) {
-  const { countdown, wedding } = data
-  const target = zonedTimestamp(countdown.date, countdown.time, wedding.timeZone)
+  const { countdown, wedding, decorations, extras } = data
+  const target = zonedTimestamp(wedding.date, wedding.time, wedding.timeZone)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now()), 15_000)
+    const tick = () => setNow(Date.now())
+    const t = window.setInterval(tick, 1000)
     return () => window.clearInterval(t)
   }, [])
   const { days, hours, minutes } = countdownParts(target, now)
+  const arrived = now >= target
   const items = [
     [days, countdown.labels.days],
     [hours, countdown.labels.hours],
@@ -20,22 +24,41 @@ export function Countdown({ data }: { data: WeddingData }) {
   ] as const
 
   return (
-    <section className="section countdown" id="countdown">
-      <img className="garland" src={data.decorations.garland} alt="" />
-      <Reveal>
-        <h2 className="display h2" style={{ marginTop: '1.2rem' }}>{countdown.title}</h2>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <div className="medallions" role="timer" aria-label={`${days} days ${hours} hours ${minutes} minutes`}>
-          {items.map(([v, label]) => (
-            <div className="medal" key={label}>
-              <Medallion value={v} />
-              <span className="label">{label}</span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-      <PearlBand />
+    <section className="closing" id="countdown">
+      <div className="closing-art">
+        <img src={decorations.closingArt} alt="" loading="lazy" />
+        <Reveal className="closing-copy">
+          <h2 className="display h2">{countdown.title}</h2>
+          {arrived ? (
+            <p className="italic closing-arrived">{countdown.arrived}</p>
+          ) : (
+            <>
+              <p className="italic closing-sub">{countdown.subtitle}</p>
+              <div
+                className="medallions"
+                role="timer"
+                aria-label={items.map(([v, label]) => `${v} ${label}`).join(' ')}
+              >
+                {items.map(([v, label]) => (
+                  <div className="medal" key={label}>
+                    <Medallion value={v} />
+                    <span className="label">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          <hr className="rule" />
+          <p className="display closing-names">
+            <FitText>{coupleDisplay(data)}</FitText>
+          </p>
+          <p className="italic closing-date">{longDate(wedding.date, wedding.locale)}</p>
+        </Reveal>
+      </div>
+      <p className="closing-foot">
+        {extras.footerText && <span>{extras.footerText}</span>}
+        <span>{extras.madeBy}</span>
+      </p>
     </section>
   )
 }

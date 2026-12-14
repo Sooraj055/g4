@@ -2,20 +2,18 @@ import type { WeddingData } from '../../data/weddingData'
 import { downloadIcs } from '../../lib/calendar'
 import { formatTime, weekdayLongDate } from '../../lib/format'
 import { Reveal } from '../animations/Reveal'
-import { CalendarIcon, PinIcon, Villa } from '../decorations/Illustrations'
-import { VineStrip } from '../decorations/Ornaments'
+import { CalendarIcon, PinIcon } from '../decorations/Illustrations'
 
 export function RecoveryDay({ data }: { data: WeddingData }) {
   const r = data.recoveryDay
   const { locale, timeZone } = data.wedding
   return (
     <section className="section recovery" id="recovery-day">
-      <VineStrip />
       <Reveal>
         <h2 className="display h2">{r.title}</h2>
         <hr className="rule" />
         <p className="label">{r.eyebrow}</p>
-        <Villa className="villa" />
+        <img className="terrace" src={data.decorations.recoveryArt} alt="" loading="lazy" />
         <p className="display venue">{r.venue}</p>
         <p className="sub">{r.venueSub}</p>
         <p className="when">

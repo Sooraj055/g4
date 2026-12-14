@@ -31,15 +31,15 @@ export function Reveal({
   )
 }
 
-/** Slow settle for illustrations: fades in while easing from a slight zoom. */
+/** Slow settle for illustrations: fades in while drifting up a little. */
 export function ImageReveal({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion()
   if (reduce) return <div className={className}>{children}</div>
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, scale: 1.04 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
       transition={{ duration: 1.4, ease: [0.22, 0.61, 0.36, 1] }}
     >

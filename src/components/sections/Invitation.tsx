@@ -10,6 +10,7 @@ export function Invitation({ data }: { data: WeddingData }) {
   return (
     <section className="section invite" id="invitation">
       <Reveal>
+        <img className="invite-garland" src={data.decorations.inviteGarland} alt="" loading="lazy" />
         <p className="italic">{couple.familyLine}</p>
         <h2 className="display names"><FitText>{first}</FitText></h2>
         <p className="display and">and</p>

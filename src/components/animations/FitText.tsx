@@ -23,7 +23,12 @@ export function FitText({ children, className, min = 0.55 }: { children: ReactNo
     const ro = new ResizeObserver(fit)
     ro.observe(parent)
     document.fonts?.ready.then(fit)
-    return () => ro.disconnect()
+    // Web fonts can arrive after `ready` has resolved; measure again when they do.
+    document.fonts?.addEventListener('loadingdone', fit)
+    return () => {
+      ro.disconnect()
+      document.fonts?.removeEventListener('loadingdone', fit)
+    }
   }, [children, min])
 
   return (

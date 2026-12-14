@@ -1,9 +1,8 @@
 import type { WeddingData } from '../../data/weddingData'
 import { Reveal } from '../animations/Reveal'
-import { TimelineGlyph } from '../decorations/Illustrations'
 
 export function Timeline({ data }: { data: WeddingData }) {
-  const { timeline } = data
+  const { timeline, decorations } = data
   return (
     <section className="section timeline" id="timeline">
       <Reveal>
@@ -13,7 +12,9 @@ export function Timeline({ data }: { data: WeddingData }) {
         {timeline.items.map((it, i) => (
           <li key={`${it.time}-${i}`}>
             <Reveal className="tl-item" y={14} delay={0.04}>
-              <div className="tl-ico"><TimelineGlyph name={it.icon} /></div>
+              <div className="tl-ico">
+                <img src={decorations.timelineIcons[it.icon]} alt="" loading="lazy" />
+              </div>
               <div className="tl-dot"><i /></div>
               <div>
                 <div className="tl-time">{it.time}</div>

@@ -9,28 +9,20 @@ import { Welcome } from './components/sections/Welcome'
 import { Countdown } from './components/sections/Countdown'
 import { Invitation } from './components/sections/Invitation'
 import { Ceremony } from './components/sections/Ceremony'
-import { DressCode } from './components/sections/DressCode'
 import { Story } from './components/sections/Story'
 import { Timeline } from './components/sections/Timeline'
 import { RecoveryDay } from './components/sections/RecoveryDay'
-import { Gifts } from './components/sections/Gifts'
-import { Rsvp } from './components/sections/Rsvp'
-import { Footer } from './components/sections/Footer'
 
-const registry: Record<SectionId, ComponentType<{ data: WeddingData }>> = {
+const registry: Record<SectionId, ComponentType<{ data: WeddingData; opened?: boolean }>> = {
   hero: Hero,
   welcome: Welcome,
   countdown: Countdown,
   invitation: Invitation,
   ceremony: Ceremony,
-  dressCode: DressCode,
   story: Story,
   timeline: Timeline,
   recoveryDay: RecoveryDay,
-  gifts: Gifts,
-  rsvp: Rsvp,
   gallery: Gallery,
-  footer: Footer,
 }
 
 export default function App({ data = weddingData }: { data?: WeddingData }) {
@@ -47,7 +39,7 @@ export default function App({ data = weddingData }: { data?: WeddingData }) {
       <main className="invitation">
         {data.sections.map((id) => {
           const Section = registry[id]
-          return <Section key={id} data={data} />
+          return <Section key={id} data={data} opened={opened} />
         })}
       </main>
       <MusicToggle url={data.extras.musicUrl} started={opened} />

@@ -5,17 +5,14 @@ export const secondCoupleExample: WeddingData = {
   sections: [
     'hero',
     'welcome',
-    'countdown',
     'invitation',
     'ceremony',
-    'dressCode',
     'story',
     'timeline',
     'recoveryDay',
-    'gifts',
-    'rsvp',
     'gallery',
-    'footer',
+    // The countdown is the closing screen: keep it last.
+    'countdown',
   ],
 
   couple: {
@@ -72,8 +69,8 @@ export const secondCoupleExample: WeddingData = {
 
   countdown: {
     title: 'Countdown',
-    date: '2027-12-04',
-    time: '16:30',
+    subtitle: 'Until we say “I do”',
+    arrived: 'Today is the day',
     labels: { days: 'Days', hours: 'Hours', minutes: 'Minutes' },
   },
 
@@ -84,11 +81,6 @@ export const secondCoupleExample: WeddingData = {
     calendarLabel: 'Add to calendar',
   },
 
-  dressCode: {
-    title: 'Dress Code',
-    code: 'Festive Indian Formal',
-    note: 'The apéritif will be held on the gravel terrace and lawn; guests may wish to consider appropriate footwear.',
-  },
 
   story: {
     title: 'Our Story',
@@ -121,46 +113,33 @@ export const secondCoupleExample: WeddingData = {
     googleMapsUrl: 'https://maps.google.com/?q=4+Rue+Monge+Beaune',
   },
 
-  gifts: {
-    title: 'Gifts',
-    text: 'Your presence at our wedding is the greatest gift of all. Should you wish to celebrate with a gift, a wishing well will be available at the reception.',
-  },
 
-  rsvp: {
-    title: 'RSVP',
-    deadlineLabel: 'Kindly respond by',
-    deadline: '2027-10-15',
-    endpoint: '',
-    adultsOnlyNote:
-      'Your invitation is for you only. We love your little ones; however, our wedding is adults only.',
-    dietaryPrompt: 'Please let us know if you have any allergies or dietary requirements.',
-    shuttle: {
-      enabled: false,
-      prompt: 'Please let us know if you would like a seat on our shuttle bus from Beaune',
-      yes: 'Yes, I would love a seat on the bus',
-      no: 'No, I will drive or book a taxi',
-    },
-    messageLabel: 'A personal message for the couple',
-    messagePlaceholder: 'Share a wish, a memory, or anything you’d like us to read…',
-    submitLabel: 'Send RSVP',
-    thankYou: 'Merci! We can’t wait to celebrate with you.',
-    thankYouDeclined: 'Thank you for letting us know — you will be missed.',
-  },
 
   contact: { name: 'Priyadarshini & Venkataraghavan', email: 'hello@example.com', phone: '' },
 
   images: {
-    coverBackground: '',
-    hero: '/images/decorations/story-arch.jpg',
+    coverBackground: '/images/backgrounds/cover-doors.jpg',
+    hero: '/images/hero/garden.jpg',
+    heroCurtains: '/images/hero/curtains.webp',
+    heroForeground: '/images/hero/roses.webp',
     couplePhotos: [],
     gallery: ['/images/decorations/welcome-panel.jpg', '/images/decorations/ceremony-panel.jpg'],
   },
 
   decorations: {
-    garland: '/images/decorations/garland-strip.jpg',
+    inviteGarland: '/images/decorations/rose-garland.jpg',
     welcomePanel: '/images/decorations/welcome-panel.jpg',
     ceremonyPanel: '/images/decorations/ceremony-panel.jpg',
     storyArch: '/images/decorations/story-arch.jpg',
+    recoveryArt: '/images/decorations/garden-terrace.jpg',
+    closingArt: '/images/decorations/closing-garden.jpg',
+    timelineIcons: {
+      chapel: '/images/events/chapel.jpg',
+      rings: '/images/events/rings.jpg',
+      cocktail: '/images/events/cocktail.jpg',
+      disco: '/images/events/disco.jpg',
+      farewell: '/images/events/farewell.jpg',
+    },
   },
 
   extras: {
